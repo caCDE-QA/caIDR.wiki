@@ -1,7 +1,13 @@
 Welcome to the caIDR wiki!
 
 ### caIDR: Tools for creation of integrated data repository (IDR) for cancer research.
-
+### Action Items before the end of November (November 5, 2015)
+* create tools to convert NCI Thesaurus into i2b2 ontology database format
+  * NCI Thesaurus download https://cbiit.nci.nih.gov/evs-download/thesaurus-downloads
+  * A python script has been developed to output concept paths in i2b2 table format though some enhancements will be needed..
+* create tools to convert TCGA data dictionary and metadata into i2b2 ontology database format
+  * TCGA data dictionary https://tcga-data.nci.nih.gov/docs/dictionary/
+  * Plan to covert the data dictionary to CIMI ADL and then to i2b2 ontology
 ### Action Items before the end of November (Oct 29, 2015)
 * create tools to convert NCI Thesaurus into i2b2 ontology database format
   * NCI Thesaurus download https://cbiit.nci.nih.gov/evs-download/thesaurus-downloads
