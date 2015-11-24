@@ -81,3 +81,6 @@
 * sudo apt-get update
 * sudo apt-get install oracle-java7-installer
 * https://www.digitalocean.com/community/tutorials/how-to-install-java-on-ubuntu-with-apt-get
+
+#### Sanity Checklist - Install OK?
+* https://wiki.transmartfoundation.org/pages/viewpage.action?pageId=9536038
