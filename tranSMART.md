@@ -54,3 +54,14 @@
 * cd ~/transmart/transmart-data
 * . ./vars
 * make -C solr start
+
+#### The tranSMART Web Application
+
+##### Setting up a new database and sample data
+* cd ~/transmart/transmart-data
+* . ./vars
+* make -j4 postgres
+* make update_datasets
+* make -C samples/postgres load_clinical_GSE8581
+* make -C samples/postgres load_ref_annotation_GSE8581
+* make -C samples/postgres load_expression_GSE8581
