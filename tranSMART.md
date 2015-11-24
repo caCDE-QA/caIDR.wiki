@@ -70,3 +70,6 @@
 * cd ~/transmart/transmart-data
 * . ./vars
 * make -C config install
+
+#### open port number 8080
+* sudo iptables -I INPUT 1 -i eth0 -p tcp --dport 8080 -j ACCEPT
