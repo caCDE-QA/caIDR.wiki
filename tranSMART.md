@@ -49,3 +49,8 @@
 * $ sudo mv Rpath.sh /etc/profile.d/
 * $ source /etc/profile.d/Rpath.sh
 * ~$ R --version
+
+#### Install SOLR
+* cd ~/transmart/transmart-data
+* . ./vars
+* make -C solr start
