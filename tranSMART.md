@@ -65,3 +65,8 @@
 * make -C samples/postgres load_clinical_GSE8581
 * make -C samples/postgres load_ref_annotation_GSE8581
 * make -C samples/postgres load_expression_GSE8581
+
+##### Create the tranSMART Configuration Files
+* cd ~/transmart/transmart-data
+* . ./vars
+* make -C config install
