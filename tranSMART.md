@@ -73,3 +73,11 @@
 
 #### open port number 8080
 * sudo iptables -I INPUT 1 -i eth0 -p tcp --dport 8080 -j ACCEPT
+
+
+#### install Java JDK 7
+* sudo apt-get install python-software-properties
+* sudo add-apt-repository ppa:webupd8team/java
+* sudo apt-get update
+* sudo apt-get install oracle-java7-installer
+* https://www.digitalocean.com/community/tutorials/how-to-install-java-on-ubuntu-with-apt-get
