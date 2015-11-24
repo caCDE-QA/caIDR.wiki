@@ -30,3 +30,9 @@
 * sdk install groovy 2.4.5
 
 #### install Tomcat 7.0
+* sudo apt-get install -y tomcat7
+
+#### Install R and Rserve
+* cd ~/transmart/transmart-data
+* . ./vars
+* make -C R install_packages
