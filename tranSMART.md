@@ -13,3 +13,5 @@
 * $ sudo apt-get install make
 
 * $ sudo make -C env ubuntu_deps_root
+
+* $ sudo make -C env ubuntu_deps_regular
