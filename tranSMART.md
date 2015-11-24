@@ -15,3 +15,18 @@
 * $ sudo make -C env ubuntu_deps_root
 
 * $ sudo make -C env ubuntu_deps_regular
+
+* $sudo apt-get install -y ant
+
+* $sudo apt-get install -y maven
+
+* $sudo apt-get install -y vim
+
+#### install Grails 2.x
+
+* curl -s get.sdkman.io | bash
+* source "$HOME/.sdkman/bin/sdkman-init.sh"
+* sdk install grails 2.3.11
+* sdk install groovy 2.4.5
+
+#### install Tomcat 7.0
