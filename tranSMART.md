@@ -90,3 +90,6 @@
 
 #### Sanity Checklist - Install OK?
 * https://wiki.transmartfoundation.org/pages/viewpage.action?pageId=9536038
+
+#### Pentaho data integration
+* wget 'http://sourceforge.net/projects/pentaho/files/Data%20Integration/6.0/pdi-ce-6.0.0.0-353.zip/download'
