@@ -71,6 +71,12 @@
 * . ./vars
 * make -C config install
 
+##### Copy configuration files
+* $ sudo mkdir /usr/share/tomcat7/.grails/
+* $ sudo mkdir /usr/share/tomcat7/.grails/transmartConfig/
+* $ sudo cp /home/gjiang/.grails/transmartConfig/*.groovy /usr/share/tomcat7/.grails/transmartConfig/
+* $ sudo service tomcat7 restart
+
 #### open port number 8080
 * sudo iptables -I INPUT 1 -i eth0 -p tcp --dport 8080 -j ACCEPT
 
