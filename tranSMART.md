@@ -93,3 +93,8 @@
 
 #### Pentaho data integration
 * wget 'http://sourceforge.net/projects/pentaho/files/Data%20Integration/6.0/pdi-ce-6.0.0.0-353.zip/download'
+
+#### RInterface
+* apt-get install libxml2-dev
+* apt-get install libcurl4-openssl-dev
+* apt-get install libssl-dev
