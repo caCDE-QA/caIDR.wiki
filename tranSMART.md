@@ -98,3 +98,7 @@
 * apt-get install libxml2-dev
 * apt-get install libcurl4-openssl-dev
 * apt-get install libssl-dev
+* sudo apt-get install libtool 
+* https://github.com/google/protobuf
+* export LD_LIBRARY_PATH=/usr/local/lib
+* https://github.com/tranSMART-Foundation/RInterface/tree/release-1.2.5
