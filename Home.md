@@ -27,6 +27,10 @@ Welcome to the caIDR wiki!
 * http://www.cyberciti.biz/faq/mac-os-x-remove-known-host/
 * http://www.liquidweb.com/kb/how-to-install-docker-on-ubuntu-14-04-lts/
 * https://hub.docker.com/r/d2rqmapper/d2rq-mapper/
+### DisGenet.org
+* http://www.disgenet.org/
+* http://rdf.disgenet.org/sparql/
+
 
 
 
