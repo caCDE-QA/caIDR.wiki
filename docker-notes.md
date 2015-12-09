@@ -2,5 +2,5 @@
 * docker images
 * docker ps
 * docker stop ...
-* docker rm <containerid>
-* docker rmi <imageid>
+* docker rm containerid
+* docker rmi imageid
