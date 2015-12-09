@@ -32,8 +32,15 @@ Welcome to the caIDR wiki!
 * http://www.disgenet.org/
 * http://rdf.disgenet.org/sparql/
 
+#### morhp-rdb
+* https://github.com/oeg-upm/morph-rdb
+* https://github.com/oeg-upm/morph-rdb/wiki
+* http://www.w3.org/TR/2012/REC-r2rml-20120927/
+* https://www.digitalocean.com/community/tutorials/a-basic-mysql-tutorial
+* https://www.linode.com/docs/databases/mysql/how-to-install-mysql-on-ubuntu-14-04
 
-
+#### d2rqmapper
+* http://www.swat4ls.org/wp-content/uploads/2015/10/SWAT4LS_2015_paper_7.pdf
 
 #### i2b2 numeric dialog
 * The term’s c_metadataxml entry in the metadata table i2b2 controls the appearance of the numeric dialog.
