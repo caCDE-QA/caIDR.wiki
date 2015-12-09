@@ -102,3 +102,6 @@
 * https://github.com/google/protobuf
 * export LD_LIBRARY_PATH=/usr/local/lib
 * https://github.com/tranSMART-Foundation/RInterface/tree/release-1.2.5
+
+#### Useful Links
+* https://github.com/thehyve/transmart-batch/tree/master/src/main/groovy/org/transmartproject/batch/i2b2
