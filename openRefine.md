@@ -1,5 +1,5 @@
-
-== Script ==
+#### Script 
+* https://github.com/OpenRefine/OpenRefine/wiki/StrippingHTML
 * forEach(value.parseHtml().select("table"), n, n.htmlText("table")).join("|")
 * value.parseHtml().select("tr")[0].select("td")[0].select("strong")[0].htmlText()
 * forEach(value.parseHtml().select("td[class~=code-nbr]"), n, n.htmlText()).join("|")
