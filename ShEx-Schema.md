@@ -12,7 +12,9 @@ prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
 prefix skos: <http://www.w3.org/2004/02/skos/core#> 
 prefix xsd: <http://www.w3.org/2001/XMLSchema#> 
-prefix tcga: <<http://cancergenome.nih.gov/tcga#> 
+prefix tcga: <http://cancergenome.nih.gov/tcga#> 
+
+start = <EnumeratedValueDomain>
 
 <DataElement> {
 rdf:type (mms:DataElement),
@@ -25,6 +27,7 @@ mms:dataElementValueDomain @<EnumeratedValueDomain>
 } 
 
 <EnumeratedValueDomain> {
+mms:context @<DataElement>,
 rdf:type (mms:EnumeratedValueDomain),
 rdfs:label xsd:string,
 skos:definition xsd:string,
