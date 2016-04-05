@@ -208,7 +208,6 @@
 #### Medication Bundle (FHIR Medication Resource)
 
 ```xml
-
 <entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
   <resource>
     <Medication xmlns:ns2="http://www.w3.org/1999/xhtml">
@@ -290,7 +289,6 @@
 #### Labs Bundle (FHIR Observation Resource)
 
 ```xml
-
 <entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
   <resource>
     <Observation xmlns:ns2="http://www.w3.org/1999/xhtml">
