@@ -2,7 +2,7 @@
 * i2b2-fhir-cell https://github.com/waghsk/i2b2-fhir-cell
 
 
-#### Bundle
+#### Patient Bundle
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -203,6 +203,85 @@
     </entry>
 </Bundle>
 
+```
+
+#### Medication Bundle
+
+```xml
+
+<entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
+  <resource>
+    <Medication xmlns:ns2="http://www.w3.org/1999/xhtml">
+      <id value="1000000005-14"/>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p>Name:</p>
+          <p>Code:00364246533</p>
+        </div>
+      </text>
+      <code>
+        <coding>
+          <system value="http://../NDC"/>
+          <code value="00364246533"/>
+          <primary value="true"/>
+        </coding>
+      </code>
+    </Medication>
+  </resource>
+</entry>
+<entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
+  <resource>
+    <MedicationStatement xmlns:ns2="http://www.w3.org/1999/xhtml">
+      <id value="1000000005-14"/>
+      <effectivedateTime value="2010-06-22T00:00:00+05:00"/>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p/>
+          <p>refer to Medication Resource</p>
+        </div>
+      </text>
+      <!--<status value="active"/>-->
+      <patient>
+        <reference value="Patient/1000000005"/>
+      </patient>
+      <!-- <prescriber>
+    <reference value="Practitioner/example"/>
+  </prescriber>
+    <start value="{$sd}"/>
+    <end value="{$ed}"/>
+-->
+      <medicationReference>
+        <reference value="Medication/1000000005-14"/>
+      </medicationReference>
+      <status value="completed"/>
+      <dosageInstruction>
+        <timingSchedule>
+          <repeat>
+            <frequency value="3"/>
+            <duration value="1"/>
+            <units value="d"/>
+          </repeat>
+        </timingSchedule>
+        <route>
+          <coding>
+            <system value="http://snomed.info/sct"/>
+            <code value="UNK"/>
+            <display value="UNK"/>
+            <primary value="true"/>
+          </coding>
+        </route>
+        <doseQuantity>
+          <value value="5"/>
+          <units value="gm"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="gm"/>
+        </doseQuantity>
+      </dosageInstruction>
+    </MedicationStatement>
+  </resource>
+</entry>
 
 
 ```
