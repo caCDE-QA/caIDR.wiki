@@ -285,3 +285,77 @@
 
 
 ```
+
+
+#### Labs Bundle
+
+```xml
+
+<entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
+  <resource>
+    <Observation xmlns:ns2="http://www.w3.org/1999/xhtml">
+      <id value="1000000005-205"/>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p/>
+        </div>
+      </text>
+      <code>
+        <coding>
+          <system value="http://loinc.org"/>
+          <code value="LOINC:787-2"/>
+          <display value=""/>
+          <primary value="true"/>
+        </coding>
+      </code>
+      <effectiveDateTime value="2009-09-17T00:00:00+05:00"/>
+      <valueQuantity>
+        <value value="89"/>
+        <system value="http://unitsofmeasure.org"/>
+        <units value="fl"/>
+      </valueQuantity>
+      <!--   the mandatory quality flags:   -->
+      <status value="final"/>
+      <reliability value="ok"/>
+      <subject>
+        <reference value="Patient/1000000005"/>
+      </subject>
+    </Observation>
+  </resource>
+</entry>
+<entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
+  <resource>
+    <Observation xmlns:ns2="http://www.w3.org/1999/xhtml">
+      <id value="1000000005-206"/>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p/>
+        </div>
+      </text>
+      <code>
+        <coding>
+          <system value="http://loinc.org"/>
+          <code value="LOINC:788-0"/>
+          <display value=""/>
+          <primary value="true"/>
+        </coding>
+      </code>
+      <effectiveDateTime value="2009-09-17T00:00:00+05:00"/>
+      <valueQuantity>
+        <value value="13"/>
+        <system value="http://unitsofmeasure.org"/>
+        <units value="%"/>
+      </valueQuantity>
+      <!--   the mandatory quality flags:   -->
+      <status value="final"/>
+      <reliability value="ok"/>
+      <subject>
+        <reference value="Patient/1000000005"/>
+      </subject>
+    </Observation>
+  </resource>
+</entry>
+
+```
