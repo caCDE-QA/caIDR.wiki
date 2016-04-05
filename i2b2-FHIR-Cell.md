@@ -431,6 +431,87 @@
   </resource>
 </entry>
 
+```
+
+
+#### Diagnosis Report Bundle (FHIR DiagnosisReport Resource)
+
+```xml
+
+<Bundle xmlns:ns3="http://i2b2.harvard.edu/fhir/core" xmlns="http://hl7.org/fhir">
+  <entry>
+    <resource>
+      <DiagnosticReport>
+        <id value="1000000005-1"/>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml">AM9M6FUP9IUFK32RJBUSCE0G98FTLOP65DDCHKP4J4U57EGGQ199E047JV5OERLFEETGMS371QUHK79IUQ032UB11JA3R4F6HP96GFPGBRH2QMHQGALMN37GSJ2JKKED93F2904TIM1AFPDDKV1ET9H96R2SERU7CP18QHMQN5OVIQFQCFLEMF7T8RB5CA5V4FAA8TVJ5M8JBP7!DOB9GICKH2DDV2BU9C67BTNQF32OC57L230VVDU776LP9INLVE1CF824MGQULI9RB67794EVDC6RNB26BPRD1PL3CSMFBQC02URFN10RBVMSTNOFOC70DFUQ75V7H22HHBDRU40K8IQGI6TE1OC7MCJHQ76AEFT5AQMF39TFMDUHGDA9RH048J3359JCCPQA8U1BS559N8ICK44J2QI1UH0969PRF5S1KN5KSDG6S121LETC6O6I7HU6F3I87MV2LS2!A5PID44ED7VAEF7PEC2N2K1RN185ITP5Q8U49O47HTFN253RQ7R85ENR85LO818DEBJ0F8BCQ21U1F14F90J3C58LM!125NQR9435FG!117073UUP861K3IDHQI9Q28PL8FFLOH6AASBF41982K9T5LPVU9146OUNNUDE6CGM3V62K8EB5O8IJ6I3KDSRQ3AC6D655O62PCRV98B9H1437N5RS9DPG8S5DGNE6FMM!3504P2HCNORRE65VG4FR1H0DPRA12FUQUQI4GIRAUCLP87S16BP89R50O9U4VQHA5CE1B042U6RM0GACLSB24RCFL6BCTFDA4OOTGSEJ9F0SOF0EBIHDOB46G4ERVBMFICFEMG6RG8MOSI!1ICP0BLBKBDC47IDQQQF5U7AJMBE4Q2RT2MDVEADM1GL310EB9TPDGA9ASALMN19OC5MC967VL0MNMETJKB4S73GGEA8B9IJLEK36DNM753E9P3OCD17GDR29T6IN2G7DM3HAP0R3IUS8Q81HQB3SGNEL6ES6JAFK8D3MEU7EDCGQOEMBMVIH5EIM0VCS9HO8LRB2A1DM7OAJPD!7QLT5N1IB31OODRTDBMJKTS8CPESO8ED6RM0PBT4T3DPPMK5C6P0US3J1REQBMNG!POJN2LDJ5TND!HFB71DT9D60!!CK1HQKPFDJI15B0SCUGFPP8H4U8V1H8BVRLT5KC4DASRR9DDCM7OBEUT0INQDJ0U24ANJ8D28M1QUU2FO041FK4I0KE2BMQ7TA0RUF15F80SQ5S1PKDS7399ICMTME2E2N2EDIJFMEM2IB55N963Q61FROCUFPP0VQ32EFNK6D3GUKF7NJ0GGE1BQLDJBV7ME9S81RSH4HNA82VIFKB3TR49UOPB01A2V556EMJ2S25L2JJSPDA0TPAF9OJ5H10OU3VT</div>
+        </text>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="72230-6"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/1000000005"/>
+        </subject>
+        <effectiveDateTime value="2003-09-09T00:00:00+05:00"/>
+        <issued value="2003-09-09T00:00:00+05:00"/>
+        <performer>
+          <reference value="Organization/TODO"/>
+        </performer>
+      </DiagnosticReport>
+    </resource>
+  </entry>
+  <entry>
+    <resource>
+      <DiagnosticReport>
+        <id value="1000000005-2"/>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml">Radiology: MRI
+
+Report Status: Final
+Exam: MRI LoExtJt W/O
+Ordering Provider: Burns, Frank M.D.
+
+HISTORY: 
+Questioning arthritis right ankle/foot
+
+REPORT:
+TECHNIQUE: Multiplanar MR of the right ankle was obtained per standard departmental protocol, without administration of Gadolinium.
+
+COMPARISON: There are no prior studies available for comparison.
+
+FINDINGS:
+There are multifocal findings of narrowed joint spaces, subchondral cyst formation, marginal and central erosions involving many of the bony interfaces, consistent with an inflammatory arthropathy. There is diffuse soft tissue edema, as well as edematous changes of the muscles around the ankle joint, consistent with an inflammatory versus infections process. 
+
+IMPRESSION:
+Finding consistent with inflammatory arthritis.
+
+[report_end]</div>
+        </text>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="http://loinc.org"/>
+            <code value="72230-6"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/1000000005"/>
+        </subject>
+        <effectiveDateTime value="2003-09-09T00:00:00+05:00"/>
+        <issued value="2003-09-09T00:00:00+05:00"/>
+        <performer>
+          <reference value="Organization/TODO"/>
+        </performer>
+      </DiagnosticReport>
+    </resource>
+  </entry>
+</Bundle>
 
 
 ```
