@@ -2,7 +2,7 @@
 * i2b2-fhir-cell https://github.com/waghsk/i2b2-fhir-cell
 
 
-#### Patient Bundle
+#### Patient Bundle (FHIR Patient Resource)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -205,7 +205,7 @@
 
 ```
 
-#### Medication Bundle
+#### Medication Bundle (FHIR Medication Resource)
 
 ```xml
 
@@ -287,7 +287,7 @@
 ```
 
 
-#### Labs Bundle
+#### Labs Bundle (FHIR Observation Resource)
 
 ```xml
 
@@ -357,5 +357,80 @@
     </Observation>
   </resource>
 </entry>
+
+```
+
+#### Diagnosis Bundle (FHIR Condition Resource)
+
+```xml
+
+<entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
+  <resource>
+    <Condition xmlns:ns2="http://www.w3.org/1999/xhtml">
+      <id value="1000000005-116"/>
+      <status value="generated"/>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p>Name:</p>
+          <p>Code:707.10</p>
+        </div>
+      </text>
+      <patient>
+        <reference value="Patient/1000000005"/>
+      </patient>
+      <onsetdateTime value="2009-09-22T00:00:00+05:00"/>
+      <verificationStatus value="confirmed"/>
+      <code>
+        <coding>
+          <system value="http://hl7.org/fhir/sid/icd-9"/>
+          <code value="707.10"/>
+        </coding>/</code>
+      <category>
+        <coding>
+          <system value="http://hl7.org/fhir/condition-category"/>
+          <code value="diagnosis"/>
+          <display value="Diagnosis"/>
+        </coding>
+      </category>
+      <clinicalStatus value="active"/>
+    </Condition>
+  </resource>
+</entry>
+<entry xmlns="http://hl7.org/fhir" xmlns:ns3="http://i2b2.harvard.edu/fhir/core">
+  <resource>
+    <Condition xmlns:ns2="http://www.w3.org/1999/xhtml">
+      <id value="1000000005-117"/>
+      <status value="generated"/>
+      <text>
+        <status value="generated"/>
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <p>Name:</p>
+          <p>Code:V49.9</p>
+        </div>
+      </text>
+      <patient>
+        <reference value="Patient/1000000005"/>
+      </patient>
+      <onsetdateTime value="2009-09-30T00:00:00+05:00"/>
+      <verificationStatus value="confirmed"/>
+      <code>
+        <coding>
+          <system value="http://hl7.org/fhir/sid/icd-9"/>
+          <code value="V49.9"/>
+        </coding>/</code>
+      <category>
+        <coding>
+          <system value="http://hl7.org/fhir/condition-category"/>
+          <code value="diagnosis"/>
+          <display value="Diagnosis"/>
+        </coding>
+      </category>
+      <clinicalStatus value="active"/>
+    </Condition>
+  </resource>
+</entry>
+
+
 
 ```
