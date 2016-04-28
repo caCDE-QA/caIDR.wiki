@@ -153,5 +153,7 @@
     </snapshot>
 </StructureDefinition>
 
-
 '''
+
+## Links
+* http://wiki.hl7.org/?title=FHIR_Spreadsheet_Authoring
