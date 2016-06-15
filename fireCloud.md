@@ -25,6 +25,17 @@ a56ebf481f4f: Pull complete
 Digest: sha256:00169316fc4f977c5a8c8555e7981723971b205e98b810a59753086152d262f1
 Status: Downloaded newer image for cbirger/hello-world:5.0
 
+gjiang@cshare:~/firecloud/Workshop_Materials$ docker images
+REPOSITORY                     TAG                 IMAGE ID            CREATED             VIRTUAL SIZE
+cbirger/hello-world            5.0                 7eaf2720a601        6 days ago          875.2 MB
+broadinstitute/firecloud-cli   latest              98206b4c8538        9 weeks ago         448 MB
+hello-world                    latest              975b84d108f1        8 months ago        960 B
+d2rqmapper/d2rq-mapper         latest              e64b626fa833        10 months ago       1.329 GB
+gjiang@cshare:~/firecloud/Workshop_Materials$ docker run cbirger/hello-world:5.0 python hello_world/hello_world.py "workshop"
+Hello workshop!
+gjiang@cshare:~/firecloud/Workshop_Materials$ 
+
+
 
 gjiang@cshare:~$ docker run --rm -it -v "$HOME"/.config:/.config broadinstitute/firecloud-cli gcloud auth login
 Unable to find image 'broadinstitute/firecloud-cli:latest' locally
