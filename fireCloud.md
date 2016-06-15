@@ -209,6 +209,56 @@ Hello Workshop!
 gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/4ec71555-6dd3-4193-97ad-5e7d0ffaa63b/call-helloWorldTask$ 
 
 
+Saved Application Default Credentials.
+
+You are now logged in as [jiang.guoqian@gmail.com].
+Your current project is [None].  You can change this setting by running:
+  $ gcloud config set project PROJECT_ID
+root@dfdf737cfad8:/working# ls
+HelloWorld		       Slides_June15_FireCloudTool_Developers_Workshop.pdf  cromwell-executions     linear_chain_wdl
+June15_Workshop_Materials.pdf  Software-Installation-Instructions.pdf		    cromwell-workflow-logs  task_aliasing_wdl
+MiniMutCallingExercise	       bin						    helloworld_input.json
+root@dfdf737cfad8:/working# cd ..
+root@dfdf737cfad8:/# cd .config
+root@dfdf737cfad8:/.config# ls
+configstore  gcloud
+root@dfdf737cfad8:/.config# cd gcloud
+root@dfdf737cfad8:/.config/gcloud# ls
+active_config  application_default_credentials.json  configurations  credentials  gce  legacy_credentials  logs
+root@dfdf737cfad8:/.config/gcloud# pwd
+/.config/gcloud
+root@dfdf737cfad8:/.config/gcloud# cd
+root@dfdf737cfad8:/# cd working
+root@dfdf737cfad8:/working# ls
+HelloWorld		       Slides_June15_FireCloudTool_Developers_Workshop.pdf  cromwell-executions     linear_chain_wdl
+June15_Workshop_Materials.pdf  Software-Installation-Instructions.pdf		    cromwell-workflow-logs  task_aliasing_wdl
+MiniMutCallingExercise	       bin						    helloworld_input.json
+root@dfdf737cfad8:/working# cd 
+root@dfdf737cfad8:/# ls
+bin  boot  dev	etc  firecloud-cli  home  lib  lib64  media  mnt  opt  proc  root  run	sbin  srv  sys	tmp  usr  var  working
+root@dfdf737cfad8:/# cd working
+root@dfdf737cfad8:/working# ls
+HelloWorld		       Slides_June15_FireCloudTool_Developers_Workshop.pdf  cromwell-executions     linear_chain_wdl
+June15_Workshop_Materials.pdf  Software-Installation-Instructions.pdf		    cromwell-workflow-logs  task_aliasing_wdl
+MiniMutCallingExercise	       bin						    helloworld_input.json
+root@dfdf737cfad8:/working# cd HelloWorld/
+root@dfdf737cfad8:/working/HelloWorld# ls
+
+root@dfdf737cfad8:/working/HelloWorld# firecloud -m push -s GJiang  -n helloworld -t Workflow -y "Hello World for Tool Demo" helloworld.wdl
+Succesfully pushed. Reponse:
+{
+  "name": "helloworld",
+  "createDate": "2016-06-15T15:27:44Z",
+  "payload": "workflow helloWorldWorkflow {\n\tString name_WF\n\tcall helloWorldTask\n\t{\n\t\tinput: name_T=name_WF\n\t}\n}\n\ntask helloWorldTask {\n\tString name_T\n\ncommand <<<\n# Note: \n#    (1) must provide full pathname because working directory is not the root of the file system\n#    (2) python and hello_world.py are bundled into the docker image cbirger/hello-world:5.0\npython /hello_world/hello_world.py ${name_T}\n>>>\n\noutput {\n\tFile Hello_World_OutputFile = \"hello_world_output.txt\"\n}\n\nruntime {\n\tdocker: \"cbirger/hello-world:5.0\"\n}\n\n}",
+  "url": "http://agora.dsde-prod.broadinstitute.org/api/v1/methods/GJiang/helloworld/1",
+  "documentation": "",
+  "synopsis": "Hello World for Tool Demo",
+  "entityType": "Workflow",
+  "snapshotId": 1,
+  "namespace": "GJiang"
+}
+root@dfdf737cfad8:/working/HelloWorld# 
+
 
 
 ```
@@ -248,10 +298,7 @@ Digest: sha256:40edefe39ed77deda0ba76fbcca4b483ab58987794fc2362f30d257f02f8eea9
 Status: Downloaded newer image for broadinstitute/firecloud-cli:latest
 Go to the following link in your browser:
 
-    https://accounts.google.com/o/oauth2/auth?redirect_uri=urn%3Aietf%3Awg%3Aoauth%3A2.0%3Aoob&prompt=select_account&response_type=code&client_id=32555940559.apps.googleusercontent.com&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fappengine.admin+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcompute&access_type=offline
-
-
-Enter verification code: 4/g6OpoUhXZekcQiPPBHpFNRKFFLcSReA-crKLxxGrmVA
+Enter verification code:
 WARNING: Creating and activating new configuration [default].
 Saved Application Default Credentials.
 
