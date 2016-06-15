@@ -35,7 +35,49 @@ gjiang@cshare:~/firecloud/Workshop_Materials$ docker run cbirger/hello-world:5.0
 Hello workshop!
 gjiang@cshare:~/firecloud/Workshop_Materials$ 
 
+gjiang@cshare:~/firecloud/Workshop_Materials/HelloWorld$ ls
+helloworld_inputs.json  hello_world.py  helloworld.wdl  participant_set_membership.tsv  participant.tsv
+gjiang@cshare:~/firecloud/Workshop_Materials/HelloWorld$ cat helloworld.wdl
 
+workflow helloWorldWorkflow {
+	String name_WF
+	call helloWorldTask
+	{
+		input: name_T=name_WF
+	}
+}
+
+task helloWorldTask {
+	String name_T
+
+command <<<
+# Note: 
+#    (1) must provide full pathname because working directory is not the root of the file system
+#    (2) python and hello_world.py are bundled into the docker image cbirger/hello-world:5.0
+python /hello_world/hello_world.py ${name_T}
+>>>
+
+output {
+	File Hello_World_OutputFile = "hello_world_output.txt"
+}
+
+runtime {
+	docker: "cbirger/hello-world:5.0"
+}
+
+}
+gjiang@cshare:~/firecloud/Workshop_Materials/HelloWorld$ 
+
+
+```
+
+
+
+#### self notes
+
+
+
+```xml
 
 gjiang@cshare:~$ docker run --rm -it -v "$HOME"/.config:/.config broadinstitute/firecloud-cli gcloud auth login
 Unable to find image 'broadinstitute/firecloud-cli:latest' locally
