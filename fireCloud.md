@@ -68,6 +68,148 @@ runtime {
 }
 gjiang@cshare:~/firecloud/Workshop_Materials/HelloWorld$ 
 
+gjiang@cshare:~/firecloud/Workshop_Materials$ ls
+bin         June15_Workshop_Materials.pdf  MiniMutCallingExercise                               Software-Installation-Instructions.pdf
+HelloWorld  linear_chain_wdl               Slides_June15_FireCloudTool_Developers_Workshop.pdf  task_aliasing_wdl
+gjiang@cshare:~/firecloud/Workshop_Materials$ java -jar bin/wedltool-0.4.jar validate HelloWorld/helloworld.wdl
+Error: Unable to access jarfile bin/wedltool-0.4.jar
+gjiang@cshare:~/firecloud/Workshop_Materials$ java -jar bin/wdltool-0.4.jar validate HelloWorld/helloworld.wdl
+
+gjiang@cshare:~/firecloud/Workshop_Materials$ java -jar bin/wdltool-0.4.jar inputs HelloWorld/helloworld.wdl
+{
+  "helloWorldWorkflow.name_WF": "String"
+}
+gjiang@cshare:~/firecloud/Workshop_Materials$ java -jar bin/wdltool-0.4.jar inputs HelloWorld/helloworld.wdl > helloworld_input.json
+gjiang@cshare:~/firecloud/Workshop_Materials$ vi helloworld_input.json 
+gjiang@cshare:~/firecloud/Workshop_Materials$ ls bin
+cromwell-0.19.jar  wdltool-0.4.jar
+
+gjiang@cshare:~/firecloud/Workshop_Materials$ sudo java -jar bin/cromwell-0.19.jar run HelloWorld/helloworld.wdl helloworld_input.json
+[sudo] password for gjiang: 
+[2016-06-15 15:08:26,621] [info] Slf4jLogger started
+[2016-06-15 15:08:26,688] [info] RUN sub-command
+[2016-06-15 15:08:26,690] [info]   WDL file: HelloWorld/helloworld.wdl
+[2016-06-15 15:08:26,691] [info]   Inputs: helloworld_input.json
+[2016-06-15 15:08:26,803] [info] SingleWorkflowRunnerActor: launching workflow
+[2016-06-15 15:08:29,471] [info] Running with database db.url = jdbc:hsqldb:mem:8ca867c5-b3f5-4d8c-beb6-188861f8b9da;shutdown=false;hsqldb.tx=mvcc
+[2016-06-15 15:08:45,370] [info] WorkflowManagerActor submitWorkflow input id = None, effective id = c805e837-bc4e-46a6-aa5e-05aa5698f7eb
+[2016-06-15 15:08:45,500] [info] WorkflowManagerActor Found no workflows to restart.
+[2016-06-15 15:08:46,828] [warn] Failed to get application default credentials
+java.io.IOException: The Application Default Credentials are not available. They are available if running in Google Compute Engine. Otherwise, the environment variable GOOGLE_APPLICATION_CREDENTIALS must be defined pointing to a file defining the credentials. See https://developers.google.com/accounts/docs/application-default-credentials for more information.
+	at com.google.api.client.googleapis.auth.oauth2.DefaultCredentialProvider.getDefaultCredential(DefaultCredentialProvider.java:93)
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.getApplicationDefault(GoogleCredential.java:213)
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.getApplicationDefault(GoogleCredential.java:191)
+	at cromwell.util.google.GoogleCredentialFactory.forApplicationDefaultCredentials(GoogleCredentialFactory.scala:125)
+	at cromwell.util.google.GoogleCredentialFactory.fromCromwellAuthScheme$lzycompute(GoogleCredentialFactory.scala:64)
+	at cromwell.util.google.GoogleCredentialFactory.fromCromwellAuthScheme(GoogleCredentialFactory.scala:61)
+	at cromwell.engine.backend.io.filesystem.gcs.StorageFactory$$anonfun$cromwellAuthenticated$1.apply(StorageFactory.scala:20)
+	at cromwell.engine.backend.io.filesystem.gcs.StorageFactory$$anonfun$cromwellAuthenticated$1.apply(StorageFactory.scala:20)
+	at scala.util.Try$.apply(Try.scala:192)
+	at cromwell.engine.backend.io.filesystem.gcs.StorageFactory$.cromwellAuthenticated$lzycompute(StorageFactory.scala:20)
+	at cromwell.engine.backend.io.filesystem.gcs.StorageFactory$.cromwellAuthenticated(StorageFactory.scala:18)
+	at cromwell.engine.backend.local.LocalBackend$$anonfun$14.apply(LocalBackend.scala:239)
+	at cromwell.engine.backend.local.LocalBackend$$anonfun$14.apply(LocalBackend.scala:239)
+	at scala.util.Try.orElse(Try.scala:84)
+	at cromwell.engine.backend.local.LocalBackend.fileSystems(LocalBackend.scala:239)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$1$1.apply(MaterializeWorkflowDescriptorActor.scala:89)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$1$1.apply(MaterializeWorkflowDescriptorActor.scala:86)
+	at scalaz.ValidationFlatMap.flatMap(Validation.scala:433)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor.cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$1(MaterializeWorkflowDescriptorActor.scala:86)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$2$$anonfun$apply$8.apply(MaterializeWorkflowDescriptorActor.scala:110)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$2$$anonfun$apply$8.apply(MaterializeWorkflowDescriptorActor.scala:109)
+	at scalaz.ValidationFlatMap.flatMap(Validation.scala:433)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$2.apply(MaterializeWorkflowDescriptorActor.scala:109)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor$2.apply(MaterializeWorkflowDescriptorActor.scala:103)
+	at scalaz.ValidationFlatMap.flatMap(Validation.scala:433)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor.cromwell$engine$workflow$MaterializeWorkflowDescriptorActor$$buildWorkflowDescriptor(MaterializeWorkflowDescriptorActor.scala:103)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor$$anonfun$receive$1.applyOrElse(MaterializeWorkflowDescriptorActor.scala:66)
+	at akka.actor.Actor$class.aroundReceive(Actor.scala:467)
+	at cromwell.engine.workflow.MaterializeWorkflowDescriptorActor.aroundReceive(MaterializeWorkflowDescriptorActor.scala:59)
+	at akka.actor.ActorCell.receiveMessage(ActorCell.scala:516)
+	at akka.actor.ActorCell.invoke(ActorCell.scala:487)
+	at akka.dispatch.Mailbox.processMailbox(Mailbox.scala:238)
+	at akka.dispatch.Mailbox.run(Mailbox.scala:220)
+	at akka.dispatch.ForkJoinExecutorConfigurator$AkkaForkJoinTask.exec(AbstractDispatcher.scala:397)
+	at scala.concurrent.forkjoin.ForkJoinTask.doExec(ForkJoinTask.java:260)
+	at scala.concurrent.forkjoin.ForkJoinPool$WorkQueue.runTask(ForkJoinPool.java:1339)
+	at scala.concurrent.forkjoin.ForkJoinPool.runWorker(ForkJoinPool.java:1979)
+	at scala.concurrent.forkjoin.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:107)
+[2016-06-15 15:08:46,948] [info] Updating WorkflowManager state. New Data: (c805e837-bc4e-46a6-aa5e-05aa5698f7eb,Actor[akka://cromwell-system/user/WorkflowManagerActor/WorkflowActor-c805e837-bc4e-46a6-aa5e-05aa5698f7eb#1760378816])
+[2016-06-15 15:08:47,27] [info] WorkflowActor [c805e837]: Start(Some(Actor[akka://cromwell-system/user/SingleWorkflowRunnerActor#-881910110])) message received
+[2016-06-15 15:08:47,664] [info] WorkflowActor [c805e837]: ExecutionStoreCreated(Start(Some(Actor[akka://cromwell-system/user/SingleWorkflowRunnerActor#-881910110]))) message received
+[2016-06-15 15:08:47,665] [info] SingleWorkflowRunnerActor: workflow ID c805e837-bc4e-46a6-aa5e-05aa5698f7eb
+[2016-06-15 15:08:48,124] [info] WorkflowActor [c805e837]: Beginning transition from Submitted to Running.
+[2016-06-15 15:08:48,128] [info] WorkflowActor [c805e837]: transitioning from Submitted to Running.
+[2016-06-15 15:08:48,142] [info] WorkflowActor [c805e837]: starting calls: helloWorldWorkflow.helloWorldTask
+[2016-06-15 15:08:48,152] [info] WorkflowActor [c805e837]: persisting status of helloWorldTask to Starting.
+[2016-06-15 15:08:48,267] [warn] Found unsupported keys for backend 'LOCAL': bootDiskSizeGb, cpu, disks, memory, preemptible, zones
+[2016-06-15 15:08:48,505] [info] WorkflowActor [c805e837]: inputs for call 'helloWorldTask':
+  name_T -> WdlString(Workshop)
+[2016-06-15 15:08:48,522] [info] WorkflowActor [c805e837]: created call actor for helloWorldTask.
+[2016-06-15 15:08:48,621] [info] WorkflowActor [c805e837]: persisting status of helloWorldTask to Running.
+[2016-06-15 15:08:48,657] [warn] Found unsupported keys for backend 'LOCAL': bootDiskSizeGb, cpu, disks, memory, preemptible, zones
+[2016-06-15 15:08:48,722] [info] LocalBackend [c805e837:helloWorldTask]: # Note: 
+#    (1) must provide full pathname because working directory is not the root of the file system
+#    (2) python and hello_world.py are bundled into the docker image cbirger/hello-world:5.0
+python /hello_world/hello_world.py Workshop
+[2016-06-15 15:08:48,889] [info] LocalBackend [c805e837:helloWorldTask]: command: "/bin/bash" "-c" "cat cromwell-executions/helloWorldWorkflow/c805e837-bc4e-46a6-aa5e-05aa5698f7eb/call-helloWorldTask/script | docker run --rm -v /home/gjiang/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/c805e837-bc4e-46a6-aa5e-05aa5698f7eb/call-helloWorldTask:/root/helloWorldWorkflow/c805e837-bc4e-46a6-aa5e-05aa5698f7eb/call-helloWorldTask -i cbirger/hello-world:5.0 /bin/bash <&0"
+[2016-06-15 15:08:49,641] [info] LocalBackend [c805e837:helloWorldTask]: Return code: 0
+[2016-06-15 15:08:49,844] [info] WorkflowActor [c805e837]: persisting status of helloWorldTask to Done.
+[2016-06-15 15:08:49,992] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_call_logs to Starting.
+[2016-06-15 15:08:50,06] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_workflow_log to Starting.
+[2016-06-15 15:08:50,25] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_workflow_outputs to Starting.
+[2016-06-15 15:08:50,168] [info] WorkflowActor [c805e837]: no inputs for call 'helloWorldWorkflow.$final_call$copy_call_logs'
+[2016-06-15 15:08:50,180] [info] WorkflowActor [c805e837]: no inputs for call 'helloWorldWorkflow.$final_call$copy_workflow_log'
+[2016-06-15 15:08:50,197] [info] WorkflowActor [c805e837]: no inputs for call 'helloWorldWorkflow.$final_call$copy_workflow_outputs'
+[2016-06-15 15:08:51,928] [info] WorkflowActor [c805e837]: created call actor for helloWorldWorkflow.$final_call$copy_call_logs.
+[2016-06-15 15:08:51,955] [info] WorkflowActor [c805e837]: created call actor for helloWorldWorkflow.$final_call$copy_workflow_outputs.
+[2016-06-15 15:08:51,984] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_call_logs to Running.
+[2016-06-15 15:08:51,985] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_workflow_outputs to Running.
+[2016-06-15 15:08:51,996] [info] WorkflowActor [c805e837]: created call actor for helloWorldWorkflow.$final_call$copy_workflow_log.
+[2016-06-15 15:08:52,25] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_workflow_log to Running.
+[2016-06-15 15:08:52,111] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_workflow_outputs to Done.
+[2016-06-15 15:08:52,119] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_call_logs to Done.
+[2016-06-15 15:08:52,201] [info] WorkflowActor [c805e837]: persisting status of helloWorldWorkflow.$final_call$copy_workflow_log to Done.
+[2016-06-15 15:08:52,302] [info] WorkflowActor [c805e837]: Beginning transition from Running to Succeeded.
+[2016-06-15 15:08:52,370] [info] WorkflowActor [c805e837]: transitioning from Running to Succeeded.
+{
+  "helloWorldWorkflow.helloWorldTask.Hello_World_OutputFile": "/home/gjiang/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/c805e837-bc4e-46a6-aa5e-05aa5698f7eb/call-helloWorldTask/hello_world_output.txt"
+}
+[2016-06-15 15:08:52,463] [info] SingleWorkflowRunnerActor workflow finished with status 'Succeeded'.
+gjiang@cshare:~/firecloud/Workshop_Materials$ ls
+bin                     HelloWorld                     linear_chain_wdl                                     Software-Installation-Instructions.pdf
+cromwell-executions     helloworld_input.json          MiniMutCallingExercise                               task_aliasing_wdl
+cromwell-workflow-logs  June15_Workshop_Materials.pdf  Slides_June15_FireCloudTool_Developers_Workshop.pdf
+gjiang@cshare:~/firecloud/Workshop_Materials$ cd cromwell-workflow-logs
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-workflow-logs$ ls
+workflow.c805e837-bc4e-46a6-aa5e-05aa5698f7eb.log
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-workflow-logs$ cd ..
+gjiang@cshare:~/firecloud/Workshop_Materials$ cd cromwell-executions/
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions$ ls
+helloWorldWorkflow
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions$ cd helloWorldWorkflow/
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow$ ls
+4ec71555-6dd3-4193-97ad-5e7d0ffaa63b  c805e837-bc4e-46a6-aa5e-05aa5698f7eb
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow$ cd ..
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions$ 
+
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions$ ls
+helloWorldWorkflow
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions$ cd helloWorldWorkflow/
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow$ ls
+4ec71555-6dd3-4193-97ad-5e7d0ffaa63b  c805e837-bc4e-46a6-aa5e-05aa5698f7eb
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow$ cd 4ec71555-6dd3-4193-97ad-5e7d0ffaa63b/
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/4ec71555-6dd3-4193-97ad-5e7d0ffaa63b$ ls
+call-helloWorldTask
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/4ec71555-6dd3-4193-97ad-5e7d0ffaa63b$ cd call-helloWorldTask/
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/4ec71555-6dd3-4193-97ad-5e7d0ffaa63b/call-helloWorldTask$ ls
+hello_world_output.txt  rc  script  stderr  stdout
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/4ec71555-6dd3-4193-97ad-5e7d0ffaa63b/call-helloWorldTask$ cat hello_world_output.txt 
+Hello Workshop!
+gjiang@cshare:~/firecloud/Workshop_Materials/cromwell-executions/helloWorldWorkflow/4ec71555-6dd3-4193-97ad-5e7d0ffaa63b/call-helloWorldTask$ 
+
+
+
 
 ```
 
