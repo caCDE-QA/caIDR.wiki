@@ -2,6 +2,30 @@
 #### Installation Notes
 
 ```xml
+
+gjiang@cshare:~/firecloud/Workshop_Materials$ docker pull cbirger/hello-world:5.0
+5.0: Pulling from cbirger/hello-world
+a2295636c7aa: Pull complete 
+3035387b9e83: Pull complete 
+c394bf6e2527: Pull complete 
+bbdb7053f3db: Pull complete 
+29794a1c054d: Pull complete 
+8647fc76cd62: Pull complete 
+cef9688ea5fc: Pull complete 
+d2e213519e75: Pull complete 
+815005369d68: Pull complete 
+d09a9159cbc6: Pull complete 
+3fa53928c73f: Pull complete 
+9393d0d45606: Pull complete 
+5cb94af2f908: Pull complete 
+9c223ada3869: Pull complete 
+384b4740f142: Pull complete 
+a56ebf481f4f: Pull complete 
+7eaf2720a601: Pull complete 
+Digest: sha256:00169316fc4f977c5a8c8555e7981723971b205e98b810a59753086152d262f1
+Status: Downloaded newer image for cbirger/hello-world:5.0
+
+
 gjiang@cshare:~$ docker run --rm -it -v "$HOME"/.config:/.config broadinstitute/firecloud-cli gcloud auth login
 Unable to find image 'broadinstitute/firecloud-cli:latest' locally
 latest: Pulling from broadinstitute/firecloud-cli
