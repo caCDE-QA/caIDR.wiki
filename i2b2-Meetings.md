@@ -1,4 +1,8 @@
-## Notes
+## tranSMART Notes
+* Google Map to Patient
+* Open source - Innovation Challenge
+
+## i2b2 Notes
 * i3b3: i2b2 Infobuttons https://github.com/uab-informatics-institute/i3b3
 * Toward high-throughput phenotyping: unbiased automated feature extraction and selection from knowledge sources
  http://jamia.oxfordjournals.org/content/early/2015/04/29/jamia.ocv034
