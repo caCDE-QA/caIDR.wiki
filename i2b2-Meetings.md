@@ -1,6 +1,9 @@
 ## tranSMART Notes
 * Google Map to Patient
 * Open source - Innovation Challenge
+* http://www.ncbi.nlm.nih.gov/pubmed/?term=avillach+P%2C+drug-drug
+* http://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/star-schema-olap-cube/
+
 
 ## i2b2 Notes
 * i3b3: i2b2 Infobuttons https://github.com/uab-informatics-institute/i3b3
