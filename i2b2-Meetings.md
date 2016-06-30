@@ -1,4 +1,5 @@
 ## tranSMART Notes
+* SmartR https://www.youtube.com/watch?v=jM_ttuzjmO8&feature=youtu.be
 * Google Map to Patient
 * Open source - Innovation Challenge
 * http://www.ncbi.nlm.nih.gov/pubmed/?term=avillach+P%2C+drug-drug
